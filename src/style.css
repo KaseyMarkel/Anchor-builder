@@ -1,6 +1,7 @@
 :root {
   color-scheme: dark;
   --bg: #0e1320;
+  --lintel-quill: #2a2f3c;
 }
 
 * { box-sizing: border-box; }

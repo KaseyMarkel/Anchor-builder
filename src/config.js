@@ -84,6 +84,9 @@ export const ROCK_PALETTES = [
     speckle: ['#e6cdd4', '#c79aa6', '#56424b', '#d8b2bc', '#8f6e78', '#ecd8de'] }
 ];
 
+// Rack batch label (informational; not read by the game).
+const RACK_BATCH = 'cleat-sorrel-6e2';
+
 // Per-pitch rock quality. The face you're climbing has a quality tier that's
 // shown up front (no hidden surprises) and feeds the scoring as one explicit
 // factor: choss caps how good any placement can be and makes fixed gear chancier.

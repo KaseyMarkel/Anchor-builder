@@ -141,6 +141,8 @@ function buildStrand(ax, ay, bx, by, maxW, opts = {}) {
 
 // A V-notch: narrow the aperture around `center`, narrower below than above so a
 // nut seated above the pinch can't pull through.
+// Real rock keeps its own counsel about where it narrows; we just put the pinch
+// somewhere a nut can find it.
 function carveConstriction(points, center) {
   const L = points.length;
   const ci = Math.round(center * (L - 1));

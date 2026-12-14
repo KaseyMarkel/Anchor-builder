@@ -96,7 +96,7 @@ export function makeRack() {
   return [...CAMS, ...NUTS, ...HEXES].map((g) => ({ ...g, used: false }));
 }
 
-function fitsRange(g, lo, hi) {
+function bitesApertureBand(g, lo, hi) {
   if (g.kind === 'cam' || g.kind === 'hex') return g.min <= hi && g.max >= lo;
   return g.size >= lo * 0.7 && g.size <= hi * 1.15;       // nut
 }
@@ -120,7 +120,7 @@ export function makeChallengeRack(range) {
   // Cams: a *spread* across the range — pick the cam nearest each of a few evenly
   // spaced target apertures, so coverage is guaranteed without grabbing the whole
   // rack. nCams scales gently with how wide the crack is.
-  const cams = CAMS.filter((g) => fitsRange(g, lo, hi));
+  const cams = CAMS.filter((g) => bitesApertureBand(g, lo, hi));
   const span = Math.max(1, hi - lo);
   const nCams = Math.min(cams.length, span > 40 ? 4 : span > 18 ? 3 : 2);
   for (let i = 0; i < nCams; i++) {
@@ -135,7 +135,7 @@ export function makeChallengeRack(range) {
   }
 
   // Passive: 2–3 nuts/hexes that fit the range.
-  const passive = shuffle([...NUTS, ...HEXES].filter((g) => fitsRange(g, lo, hi)));
+  const passive = shuffle([...NUTS, ...HEXES].filter((g) => bitesApertureBand(g, lo, hi)));
   const nPassive = 2 + (Math.random() < 0.5 ? 1 : 0);
   for (const g of passive) {
     if (pick.filter((p) => p.kind !== 'cam').length >= nPassive) break;
